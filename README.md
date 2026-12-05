@@ -25,6 +25,10 @@ https://github.com/user-attachments/assets/98d00f23-8c00-4115-81e0-3ce0fab50512
 
     <img width="5714" height="523" alt="4  Mejora Futura Carrito de Compras sobre la Colección" src="https://github.com/user-attachments/assets/2c54b411-c507-4d10-9eb2-164805725ac3" />
 
+5. Modelo de Datos Sugerido (SQLite3)
+
+<img width="3020" height="3365" alt="5  Modelo de Datos Sugerido (SQLite3)" src="https://github.com/user-attachments/assets/82a0535f-a5cc-48c9-8f13-7464e5dea0f6" />
+
 6. Versión en Texto Plano (fallback)
    
  [Versión en Texto Plano (fallback).txt]
