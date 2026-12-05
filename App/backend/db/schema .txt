@@ -1,0 +1,148 @@
+-- ============================================================
+--  NUTRIAPP — SCRIPT COMPLETO DE INICIALIZACIÓN
+--  PostgreSQL 16+
+--  Ejecuta todo de una vez. Idempotente: puede correrse varias veces.
+-- ============================================================
+
+-- ============================================================
+--  1) EXTENSIONES Y TIPOS
+-- ============================================================
+CREATE EXTENSION IF NOT EXISTS citext;
+
+DO $$ BEGIN
+    CREATE TYPE article_tipo AS ENUM ('alimento', 'bebida');
+EXCEPTION WHEN duplicate_object THEN NULL; END $$;
+
+DO $$ BEGIN
+    CREATE TYPE chat_role AS ENUM ('user', 'assistant', 'system');
+EXCEPTION WHEN duplicate_object THEN NULL; END $$;
+
+-- ============================================================
+--  2) TABLAS
+-- ============================================================
+
+-- USERS
+CREATE TABLE IF NOT EXISTS users (
+    id            BIGSERIAL PRIMARY KEY,
+    email         CITEXT      NOT NULL UNIQUE,
+    password_hash TEXT        NOT NULL,
+    peso_kg       NUMERIC(5,2) CHECK (peso_kg   IS NULL OR peso_kg   > 0),
+    altura_cm     NUMERIC(5,2) CHECK (altura_cm IS NULL OR altura_cm > 0),
+    objetivo      TEXT,       -- 'volumen' | 'deficit' | 'mantenimiento'
+    created_at    TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
+-- ARTICLES
+CREATE TABLE IF NOT EXISTS articles (
+    id          BIGSERIAL    PRIMARY KEY,
+    nombre      TEXT         NOT NULL,
+    tipo        article_tipo NOT NULL,
+    kcal        NUMERIC(7,2) NOT NULL DEFAULT 0 CHECK (kcal       >= 0),
+    proteina_g  NUMERIC(7,2) NOT NULL DEFAULT 0 CHECK (proteina_g >= 0),
+    precio      NUMERIC(8,2) NOT NULL DEFAULT 0 CHECK (precio     >= 0),
+    created_at  TIMESTAMPTZ  NOT NULL DEFAULT now()
+);
+
+-- COLLECTIONS
+CREATE TABLE IF NOT EXISTS collections (
+    id          BIGSERIAL   PRIMARY KEY,
+    user_id     BIGINT      NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    nombre      TEXT        NOT NULL,
+    descripcion TEXT,
+    created_at  TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
+-- COLLECTION_ITEMS
+CREATE TABLE IF NOT EXISTS collection_items (
+    id            BIGSERIAL    PRIMARY KEY,
+    collection_id BIGINT       NOT NULL REFERENCES collections(id) ON DELETE CASCADE,
+    article_id    BIGINT       NOT NULL REFERENCES articles(id)    ON DELETE RESTRICT,
+    tipo          article_tipo,
+    created_at    TIMESTAMPTZ  NOT NULL DEFAULT now(),
+    UNIQUE (collection_id, article_id)
+);
+
+-- CHAT_SESSIONS
+CREATE TABLE IF NOT EXISTS chat_sessions (
+    id         BIGSERIAL   PRIMARY KEY,
+    user_id    BIGINT      NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
+-- CHAT_MESSAGES
+CREATE TABLE IF NOT EXISTS chat_messages (
+    id         BIGSERIAL   PRIMARY KEY,
+    session_id BIGINT      NOT NULL REFERENCES chat_sessions(id) ON DELETE CASCADE,
+    role       chat_role   NOT NULL,
+    content    TEXT        NOT NULL,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
+-- ============================================================
+--  3) ÍNDICES
+-- ============================================================
+CREATE INDEX IF NOT EXISTS idx_collections_user      ON collections(user_id);
+CREATE INDEX IF NOT EXISTS idx_citems_collection     ON collection_items(collection_id);
+CREATE INDEX IF NOT EXISTS idx_citems_article        ON collection_items(article_id);
+CREATE INDEX IF NOT EXISTS idx_chat_sessions_user    ON chat_sessions(user_id);
+CREATE INDEX IF NOT EXISTS idx_chat_messages_session ON chat_messages(session_id, id);
+CREATE INDEX IF NOT EXISTS idx_articles_tipo         ON articles(tipo);
+
+-- ============================================================
+--  4) DATOS DE PRUEBA
+-- ============================================================
+
+-- 4.1 Artículos (9)
+INSERT INTO articles (nombre, tipo, kcal, proteina_g, precio) VALUES
+('Batido de proteína Whey (30 g)', 'bebida',   160, 24.0, 2.50),
+('Bebida de avena con proteína',   'bebida',   210,  8.0, 2.20),
+('Yogur griego bebible',           'bebida',   150, 15.0, 1.80),
+('Agua de coco natural',           'bebida',    60,  0.5, 1.50),
+('Barra de proteína (40 g)',       'alimento', 180, 20.0, 2.00),
+('Pechuga de pollo (150 g)',       'alimento', 248, 46.0, 3.20),
+('Atún en lata (agua)',            'alimento', 120, 26.0, 1.90),
+('Huevos (2 unidades)',            'alimento', 140, 12.0, 0.80),
+('Queso fresco (80 g)',            'alimento', 200, 14.0, 1.60)
+ON CONFLICT DO NOTHING;
+
+-- 4.2 Usuario de prueba
+INSERT INTO users (email, password_hash, peso_kg, altura_cm, objetivo) VALUES
+('jhoan@test.com', 'hash_de_prueba_no_real', 75.5, 178.0, 'volumen')
+ON CONFLICT (email) DO NOTHING;
+
+-- ============================================================
+--  5) VERIFICACIÓN — las 4 queries devuelven lo esperado
+-- ============================================================
+
+-- 5.1 Tablas creadas (esperado: 6 filas)
+SELECT 'TABLAS' AS check_name, COUNT(*) AS total
+FROM pg_tables
+WHERE schemaname = 'public'
+  AND tablename IN ('users','articles','collections','collection_items','chat_sessions','chat_messages');
+
+-- 5.2 Enums creados (esperado: 2 filas)
+SELECT typname AS enum_name
+FROM pg_type
+WHERE typtype = 'e'
+ORDER BY typname;
+
+-- 5.3 Foreign keys con su regla ON DELETE (esperado: 5 filas)
+SELECT
+    tc.table_name,
+    kcu.column_name,
+    ccu.table_name AS foreign_table,
+    rc.delete_rule
+FROM information_schema.table_constraints AS tc
+JOIN information_schema.key_column_usage AS kcu
+    ON tc.constraint_name = kcu.constraint_name
+JOIN information_schema.constraint_column_usage AS ccu
+    ON ccu.constraint_name = tc.constraint_name
+JOIN information_schema.referential_constraints AS rc
+    ON rc.constraint_name = tc.constraint_name
+WHERE tc.constraint_type = 'FOREIGN KEY'
+ORDER BY tc.table_name;
+
+-- 5.4 Conteo de datos (esperado: articles=9, users=1)
+SELECT 'articles' AS tabla, COUNT(*) AS filas FROM articles
+UNION ALL
+SELECT 'users', COUNT(*) FROM users;

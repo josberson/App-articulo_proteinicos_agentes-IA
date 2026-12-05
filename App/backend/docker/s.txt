@@ -1,0 +1,26 @@
+# docker-compose.yml
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: nutriapp-db
+    environment:
+      POSTGRES_USER: nutriapp
+      POSTGRES_PASSWORD: nutriapp_dev_pass
+      POSTGRES_DB: nutriapp
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ../db/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U nutriapp -d nutriapp"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  pgdata:
+
+
+# Iniciar PostgreSQL: docker compose up -d
+# Abrir psql: docker compose exec postgres psql -U nutriapp -d nutriapp
