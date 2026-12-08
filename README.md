@@ -55,6 +55,9 @@ https://github.com/user-attachments/assets/46666e2b-39ac-42e0-995b-a0c89c4c2b8c
 
 https://github.com/user-attachments/assets/ffb5838d-e465-4af7-af65-59db5cde9016
 
+CREACION DE DB 
+
+https://github.com/user-attachments/assets/8a058381-83f0-4858-bdca-b9dee9dc913a
 
 
 
