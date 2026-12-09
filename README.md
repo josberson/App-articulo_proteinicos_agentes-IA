@@ -41,13 +41,26 @@ CREACION DE FRONTED
 
 https://github.com/user-attachments/assets/ec61123e-206c-4880-9922-d121d4f7dfc0
 
-BACKEND PRELIMINAR
+SERVER BACKEND PRELIMINAR
 
 https://github.com/user-attachments/assets/73fd9e1d-339a-4782-b625-b2b6417f91b3
 
-TEST BACKEND
+TEST SERVER BACKEND
 
 https://github.com/user-attachments/assets/d2e4a2ef-03c5-4af2-b310-60f1a3f56a01
+
+CONEXION Y TEST BD +SERVER 
+
+https://github.com/user-attachments/assets/46666e2b-39ac-42e0-995b-a0c89c4c2b8c
+
+https://github.com/user-attachments/assets/ffb5838d-e465-4af7-af65-59db5cde9016
+
+CREACION DE DB 
+
+https://github.com/user-attachments/assets/8a058381-83f0-4858-bdca-b9dee9dc913a
+
+
+
 
 
 
