@@ -27,7 +27,8 @@ https://github.com/user-attachments/assets/98d00f23-8c00-4115-81e0-3ce0fab50512
 
 5. Modelo de Datos Sugerido (SQLite3)
 
-<img width="3020" height="3365" alt="5  Modelo de Datos Sugerido (SQLite3)" src="https://github.com/user-attachments/assets/82a0535f-a5cc-48c9-8f13-7464e5dea0f6" />
+<img width="2002" height="2242" alt="mermaid-diagram" src="https://github.com/user-attachments/assets/3f08fee5-9ac0-4f65-8f8a-d28ac8bf72fe" />
+
 
 6. Versión en Texto Plano (fallback)
    
