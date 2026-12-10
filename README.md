@@ -12,7 +12,6 @@ https://github.com/user-attachments/assets/98d00f23-8c00-4115-81e0-3ce0fab50512
  <img width="8243" height="1516" alt="1  Arquitectura de Componentes (tu stack)" src="https://github.com/user-attachments/assets/36506fda-2ca1-4c53-b469-b18625ee9573" />
 
 
-
  3. Flujo Principal de Usuario
     
     <img width="2412" height="10646" alt="2  Flujo Principal de Usuario" src="https://github.com/user-attachments/assets/5d22c32c-6cff-4b3b-af13-21f73fbdce8a" />
@@ -38,7 +37,8 @@ https://github.com/user-attachments/assets/98d00f23-8c00-4115-81e0-3ce0fab50512
 
 <img width="913" height="630" alt="Versión en Texto Plano (fallback) 2" src="https://github.com/user-attachments/assets/46bd1842-0ab4-4ae0-af0c-eac539c7db6d" />
 
-DIA 1-------------------------------------------------------
+------------------------------------------------------------------------
+DIA 1
 CREACION DE FRONTED 
 
 https://github.com/user-attachments/assets/ec61123e-206c-4880-9922-d121d4f7dfc0
@@ -63,14 +63,30 @@ https://github.com/user-attachments/assets/46666e2b-39ac-42e0-995b-a0c89c4c2b8c
 
 https://github.com/user-attachments/assets/ffb5838d-e465-4af7-af65-59db5cde9016
 
+--------------------------------------------------------------------------------------------------------------------
 DIA 3
+
+CREANDO ProductCard Y AGREGANDO ESTILOS 
+
+https://github.com/user-attachments/assets/9b846458-b1cc-499f-ae70-b45677239133
+
+CREANDO ProductGallery  Y AGREGANDO ESTILOS 
+
+https://github.com/user-attachments/assets/259e4e0b-92ca-4d92-b77f-e8a58de1023f
+
+CREANDO HOME Y DATOS DE PRUEBA + AGREGANDO ESTILOS
+
+https://github.com/user-attachments/assets/3d96ee1d-bf0c-4d63-89aa-4acb20db5694
+
+TEST ProductCard + ProductGallery + DATOS 
+
+https://github.com/user-attachments/assets/b5752ead-3699-4772-928e-559e7b917d18
 
 IMPORTANDO BOOSTRAP CREANDO APP Y AGREGANDO DISEÑO
 
 https://github.com/user-attachments/assets/e311b34d-583f-4f4b-bc85-7d46216653b8
 
 TEST SERVER REACT FRONTEND
-
 
 https://github.com/user-attachments/assets/f4defadf-e2d7-4799-a4f3-c10dd565f002
 
