@@ -75,13 +75,13 @@ TEST SERVER REACT FRONTEND
 https://github.com/user-attachments/assets/f4defadf-e2d7-4799-a4f3-c10dd565f002
 
 
-/*Este script es para ejecutar después del script de inicialización VERSION 1. 
+/*Este script es para ejecutar después del script de la  inicialización VERSION 1. 
 Utilizo ALTER TABLE para agregar los campos que faltan.*/
 
 https://github.com/user-attachments/assets/ebd86d31-52a0-4b6e-824d-fd98be9df8c6
 
 
-/*Este script es para ejecutar después de tu script de UPDATE 2 . 
+/*Este script es para ejecutar después deL script de UPDATE 2 . 
 Utilizo ALTER TABLE para agregar los campos que faltan.*/
 -- ============================================================
 /* 7. AI_RECOMMENDATIONS: historial nutricional de IA La idea es guardar información como:
