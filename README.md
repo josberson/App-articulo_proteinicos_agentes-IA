@@ -12,7 +12,6 @@ https://github.com/user-attachments/assets/98d00f23-8c00-4115-81e0-3ce0fab50512
  <img width="8243" height="1516" alt="1  Arquitectura de Componentes (tu stack)" src="https://github.com/user-attachments/assets/36506fda-2ca1-4c53-b469-b18625ee9573" />
 
 
-
  3. Flujo Principal de Usuario
     
     <img width="2412" height="10646" alt="2  Flujo Principal de Usuario" src="https://github.com/user-attachments/assets/5d22c32c-6cff-4b3b-af13-21f73fbdce8a" />
@@ -27,7 +26,8 @@ https://github.com/user-attachments/assets/98d00f23-8c00-4115-81e0-3ce0fab50512
 
 5. Modelo de Datos Sugerido (SQLite3)
 
-<img width="3020" height="3365" alt="5  Modelo de Datos Sugerido (SQLite3)" src="https://github.com/user-attachments/assets/82a0535f-a5cc-48c9-8f13-7464e5dea0f6" />
+<img width="2002" height="2242" alt="mermaid-diagram" src="https://github.com/user-attachments/assets/3f08fee5-9ac0-4f65-8f8a-d28ac8bf72fe" />
+
 
 6. Versión en Texto Plano (fallback)
    
@@ -37,6 +37,8 @@ https://github.com/user-attachments/assets/98d00f23-8c00-4115-81e0-3ce0fab50512
 
 <img width="913" height="630" alt="Versión en Texto Plano (fallback) 2" src="https://github.com/user-attachments/assets/46bd1842-0ab4-4ae0-af0c-eac539c7db6d" />
 
+------------------------------------------------------------------------
+DIA 1
 CREACION DE FRONTED 
 
 https://github.com/user-attachments/assets/ec61123e-206c-4880-9922-d121d4f7dfc0
@@ -49,15 +51,72 @@ TEST SERVER BACKEND
 
 https://github.com/user-attachments/assets/d2e4a2ef-03c5-4af2-b310-60f1a3f56a01
 
+DIA 2 ------------------------------------------------------
+
+CREACION DE DB  + script de inicialización VERSION 1
+
+https://github.com/user-attachments/assets/8a058381-83f0-4858-bdca-b9dee9dc913a
+
 CONEXION Y TEST BD +SERVER 
 
 https://github.com/user-attachments/assets/46666e2b-39ac-42e0-995b-a0c89c4c2b8c
 
 https://github.com/user-attachments/assets/ffb5838d-e465-4af7-af65-59db5cde9016
 
-CREACION DE DB 
+--------------------------------------------------------------------------------------------------------------------
+DIA 3
 
-https://github.com/user-attachments/assets/8a058381-83f0-4858-bdca-b9dee9dc913a
+
+IMPORTANDO BOOSTRAP CREANDO APP Y AGREGANDO DISEÑO
+
+https://github.com/user-attachments/assets/e311b34d-583f-4f4b-bc85-7d46216653b8
+
+TEST SERVER REACT FRONTEND
+
+https://github.com/user-attachments/assets/f4defadf-e2d7-4799-a4f3-c10dd565f002
+
+
+CREANDO ProductCard Y AGREGANDO ESTILOS 
+
+https://github.com/user-attachments/assets/9b846458-b1cc-499f-ae70-b45677239133
+
+CREANDO ProductGallery  Y AGREGANDO ESTILOS 
+
+https://github.com/user-attachments/assets/259e4e0b-92ca-4d92-b77f-e8a58de1023f
+
+CREANDO HOME Y DATOS DE PRUEBA + AGREGANDO ESTILOS
+
+https://github.com/user-attachments/assets/3d96ee1d-bf0c-4d63-89aa-4acb20db5694
+
+TEST ProductCard + ProductGallery + DATOS 
+
+https://github.com/user-attachments/assets/b5752ead-3699-4772-928e-559e7b917d18
+
+/*Este script es para ejecutar después del script de inicialización VERSION 1. 
+Utilizo ALTER TABLE para agregar los campos que faltan.*/
+
+https://github.com/user-attachments/assets/ebd86d31-52a0-4b6e-824d-fd98be9df8c6
+
+
+   /*Este script es para ejecutar después deL script de UPDATE 2 . 
+   Utilizo ALTER TABLE para agregar los campos que faltan.*/
+-- ============================================================
+/* 7. AI_RECOMMENDATIONS: historial nutricional de IA La idea es guardar información como:
+- Usuario que realizó la consulta.
+- Sesión de chat asociada.
+- Peso utilizado para el cálculo.
+- Calorías y proteínas de los artículos consultados.
+- Recomendación generada por Ollama.
+- Fecha de la consulta.*/
+-- ============================================================
+  
+https://github.com/user-attachments/assets/0276c22a-1da0-4a30-8218-dd5a3d0d2901
+
+
+
+
+
+
 
 
 
