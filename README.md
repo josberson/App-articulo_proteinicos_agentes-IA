@@ -38,6 +38,7 @@ https://github.com/user-attachments/assets/98d00f23-8c00-4115-81e0-3ce0fab50512
 
 <img width="913" height="630" alt="Versión en Texto Plano (fallback) 2" src="https://github.com/user-attachments/assets/46bd1842-0ab4-4ae0-af0c-eac539c7db6d" />
 
+DIA 1-------------------------------------------------------
 CREACION DE FRONTED 
 
 https://github.com/user-attachments/assets/ec61123e-206c-4880-9922-d121d4f7dfc0
@@ -50,15 +51,55 @@ TEST SERVER BACKEND
 
 https://github.com/user-attachments/assets/d2e4a2ef-03c5-4af2-b310-60f1a3f56a01
 
+DIA 2 ------------------------------------------------------
+
+CREACION DE DB 
+
+https://github.com/user-attachments/assets/8a058381-83f0-4858-bdca-b9dee9dc913a
+
 CONEXION Y TEST BD +SERVER 
 
 https://github.com/user-attachments/assets/46666e2b-39ac-42e0-995b-a0c89c4c2b8c
 
 https://github.com/user-attachments/assets/ffb5838d-e465-4af7-af65-59db5cde9016
 
-CREACION DE DB 
+DIA 3
 
-https://github.com/user-attachments/assets/8a058381-83f0-4858-bdca-b9dee9dc913a
+IMPORTANDO BOOSTRAP CREANDO APP Y AGREGANDO DISEÑO
+
+https://github.com/user-attachments/assets/e311b34d-583f-4f4b-bc85-7d46216653b8
+
+TEST SERVER REACT FRONTEND
+
+
+https://github.com/user-attachments/assets/f4defadf-e2d7-4799-a4f3-c10dd565f002
+
+
+/*Este script es para ejecutar después del script de inicialización VERSION 1. 
+Utilizo ALTER TABLE para agregar los campos que faltan.*/
+
+https://github.com/user-attachments/assets/ebd86d31-52a0-4b6e-824d-fd98be9df8c6
+
+
+/*Este script es para ejecutar después de tu script de UPDATE 2 . 
+Utilizo ALTER TABLE para agregar los campos que faltan.*/
+-- ============================================================
+/* 7. AI_RECOMMENDATIONS: historial nutricional de IA La idea es guardar información como:
+- Usuario que realizó la consulta.
+- Sesión de chat asociada.
+- Peso utilizado para el cálculo.
+- Calorías y proteínas de los artículos consultados.
+- Recomendación generada por Ollama.
+- Fecha de la consulta.*/
+-- ============================================================
+  
+https://github.com/user-attachments/assets/0276c22a-1da0-4a30-8218-dd5a3d0d2901
+
+
+
+
+
+
 
 
 
