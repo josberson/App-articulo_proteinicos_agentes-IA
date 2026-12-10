@@ -66,6 +66,16 @@ https://github.com/user-attachments/assets/ffb5838d-e465-4af7-af65-59db5cde9016
 --------------------------------------------------------------------------------------------------------------------
 DIA 3
 
+
+IMPORTANDO BOOSTRAP CREANDO APP Y AGREGANDO DISEÑO
+
+https://github.com/user-attachments/assets/e311b34d-583f-4f4b-bc85-7d46216653b8
+
+TEST SERVER REACT FRONTEND
+
+https://github.com/user-attachments/assets/f4defadf-e2d7-4799-a4f3-c10dd565f002
+
+
 CREANDO ProductCard Y AGREGANDO ESTILOS 
 
 https://github.com/user-attachments/assets/9b846458-b1cc-499f-ae70-b45677239133
@@ -81,15 +91,6 @@ https://github.com/user-attachments/assets/3d96ee1d-bf0c-4d63-89aa-4acb20db5694
 TEST ProductCard + ProductGallery + DATOS 
 
 https://github.com/user-attachments/assets/b5752ead-3699-4772-928e-559e7b917d18
-
-IMPORTANDO BOOSTRAP CREANDO APP Y AGREGANDO DISEÑO
-
-https://github.com/user-attachments/assets/e311b34d-583f-4f4b-bc85-7d46216653b8
-
-TEST SERVER REACT FRONTEND
-
-https://github.com/user-attachments/assets/f4defadf-e2d7-4799-a4f3-c10dd565f002
-
 
 /*Este script es para ejecutar después del script de inicialización VERSION 1. 
 Utilizo ALTER TABLE para agregar los campos que faltan.*/
