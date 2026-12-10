@@ -1,0 +1,65 @@
+
+/* Tarjeta de producto */
+.product-card {
+  border: 1px solid #e3ebe5;
+  border-radius: 14px;
+
+  overflow: hidden;
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+/* Efecto al pasar el mouse */
+.product-card:hover {
+  transform: translateY(-4px);
+
+  box-shadow:
+    0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+/* Imagen */
+.product-image {
+  height: 190px;
+  object-fit: cover;
+}
+
+/* Información nutricional */
+.product-nutrition {
+  background-color: #f2f8f3;
+
+  padding: 12px;
+  border-radius: 10px;
+
+  margin-bottom: 15px;
+}
+
+/* Eliminar espacio inferior de párrafos */
+.product-nutrition p {
+  margin-bottom: 6px;
+}
+
+/* Precio */
+.product-price {
+  color: #198754;
+  font-weight: bold;
+
+  margin-bottom: 15px;
+}
+
+/* Botones */
+.product-card .btn {
+  border-radius: 8px;
+}
+
+/* Ajuste para móviles */
+@media (max-width: 575.98px) {
+  .product-image {
+    height: 220px;
+  }
+
+  .product-card .card-body {
+    padding: 15px;
+  }
+}

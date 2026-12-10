@@ -1,4 +1,5 @@
--- ============================================================
+
+-- ===========================VERSION 1 =================================
 --  NUTRIAPP — SCRIPT COMPLETO DE INICIALIZACIÓN
 --  PostgreSQL 16+
 --  Ejecuta todo de una vez. Idempotente: puede correrse varias veces.
@@ -146,3 +147,131 @@ ORDER BY tc.table_name;
 SELECT 'articles' AS tabla, COUNT(*) AS filas FROM articles
 UNION ALL
 SELECT 'users', COUNT(*) FROM users;
+
+ 
+/*Este script es para ejecutar después del script de inicialización VERSION 1. 
+Utilizo ALTER TABLE para agregar los campos que faltan.*/
+    -- =======================VERSION 2 UPDATE =====================================
+    -- NUTRIAPP - MIGRACION DE MEJORAS
+    -- PostgreSQL 16+
+    -- Compatible con tablas ya creadas
+    -- ============================================================
+
+    -- ============================================================
+    -- 1. USERS: perfil del usuario
+    -- ============================================================
+
+    ALTER TABLE users
+    ADD COLUMN IF NOT EXISTS nombre TEXT;
+
+    ALTER TABLE users
+    ADD COLUMN IF NOT EXISTS fecha_nacimiento DATE;
+
+    ALTER TABLE users
+    ADD COLUMN IF NOT EXISTS nivel_actividad TEXT;
+
+    -- ============================================================
+    -- 2. ARTICLES: galería de alimentos y bebidas
+    -- ============================================================
+
+    ALTER TABLE articles
+    ADD COLUMN IF NOT EXISTS descripcion TEXT;
+
+    ALTER TABLE articles
+    ADD COLUMN IF NOT EXISTS imagen_url TEXT;
+
+ALTER TABLE articles
+ADD COLUMN IF NOT EXISTS activo BOOLEAN NOT NULL DEFAULT TRUE;
+
+ALTER TABLE articles
+ADD COLUMN IF NOT EXISTS unidad_porcion TEXT;
+
+ALTER TABLE articles
+ADD COLUMN IF NOT EXISTS carbohidratos_g NUMERIC(7,2);
+
+ALTER TABLE articles
+ADD COLUMN IF NOT EXISTS grasas_g NUMERIC(7,2);
+
+-- ============================================================
+-- 3. COLLECTIONS: colecciones del usuario
+-- ============================================================
+
+ALTER TABLE collections
+ADD COLUMN IF NOT EXISTS imagen_url TEXT;
+
+ALTER TABLE collections
+ADD COLUMN IF NOT EXISTS updated_at TIMESTAMPTZ NOT NULL DEFAULT now();
+
+-- ============================================================
+-- 4. COLLECTION_ITEMS: artículos guardados
+-- ============================================================
+
+ALTER TABLE collection_items
+ADD COLUMN IF NOT EXISTS cantidad NUMERIC(7,2) NOT NULL DEFAULT 1;
+
+ALTER TABLE collection_items
+ADD COLUMN IF NOT EXISTS notas TEXT;
+
+-- ============================================================
+-- 5. CHAT_SESSIONS: conversaciones
+-- ============================================================
+
+ALTER TABLE chat_sessions
+ADD COLUMN IF NOT EXISTS titulo TEXT NOT NULL DEFAULT 'Nueva conversación';
+
+ALTER TABLE chat_sessions
+ADD COLUMN IF NOT EXISTS updated_at TIMESTAMPTZ NOT NULL DEFAULT now();
+
+-- ============================================================
+-- 6. INDICES ADICIONALES
+-- ============================================================
+
+CREATE INDEX IF NOT EXISTS idx_articles_activo
+ON articles(activo);
+
+CREATE INDEX IF NOT EXISTS idx_chat_sessions_updated
+ON chat_sessions(user_id, updated_at DESC);
+
+-- ============================================================
+-- FIN DE MIGRACION
+-- ============================================================
+
+
+/*Este script es para ejecutar después del script de UPDATE 2 . 
+Utilizo ALTER TABLE para agregar los campos que faltan.*/
+-- ============================================================
+/* 7. AI_RECOMMENDATIONS: historial nutricional de IA La idea es guardar información como:
+- Usuario que realizó la consulta.
+- Sesión de chat asociada.
+- Peso utilizado para el cálculo.
+- Calorías y proteínas de los artículos consultados.
+- Recomendación generada por Ollama.
+- Fecha de la consulta.*/
+-- ============================================================
+
+CREATE TABLE IF NOT EXISTS ai_recommendations (
+    id BIGSERIAL PRIMARY KEY,
+
+    user_id BIGINT NOT NULL
+        REFERENCES users(id) ON DELETE CASCADE,
+
+    session_id BIGINT
+        REFERENCES chat_sessions(id) ON DELETE SET NULL,
+
+    peso_kg NUMERIC(5,2) NOT NULL
+        CHECK (peso_kg > 0),
+
+    kcal_articulos NUMERIC(9,2) NOT NULL DEFAULT 0
+        CHECK (kcal_articulos >= 0),
+
+    proteina_articulos_g NUMERIC(9,2) NOT NULL DEFAULT 0
+        CHECK (proteina_articulos_g >= 0),
+
+    recomendacion TEXT NOT NULL,
+
+    created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
+CREATE INDEX IF NOT EXISTS idx_ai_recommendations_user
+ON ai_recommendations(user_id, created_at DESC);
+
