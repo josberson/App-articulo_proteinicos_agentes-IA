@@ -116,7 +116,7 @@ https://github.com/user-attachments/assets/ebd86d31-52a0-4b6e-824d-fd98be9df8c6
 - Fecha de la consulta.*/
 -- ============================================================
   
-https://github.com/user-attachments/assets/0276c22a-1da0-4a30-8218-dd5a3d0d2901dia
+https://github.com/user-attachments/assets/0276c22a-1da0-4a30-8218-dd5a3d0d2901
       
 ---------------------
 DIA 4
