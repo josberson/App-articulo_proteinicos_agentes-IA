@@ -110,7 +110,29 @@ https://github.com/user-attachments/assets/ebd86d31-52a0-4b6e-824d-fd98be9df8c6
 - Fecha de la consulta.*/
 -- ============================================================
   
-https://github.com/user-attachments/assets/0276c22a-1da0-4a30-8218-dd5a3d0d2901
+https://github.com/user-attachments/assets/0276c22a-1da0-4a30-8218-dd5a3d0d2901dia
+      
+---------------------
+DIA 4
+CREACION DE MODELO DE DETALLE DEL PRODUCTO
+
+https://github.com/user-attachments/assets/8f5f3739-b9bc-498e-a669-86f2a6100b0d
+
+MODIFICACION DE LOS DATOS DE PRUEBA Y AGREGANDO MODEL A HOME PAGINA PRINCIPAL 
+
+https://github.com/user-attachments/assets/69a4b8c2-48bc-4110-bd37-2c629cd33010
+
+AGREGANDO CAMPOS DE ARTICULOS UPDATE 4 
+
+https://github.com/user-attachments/assets/b842ac78-63c2-4f38-bb55-a1d29c17cfc5
+
+
+
+
+
+
+
+
 
 
 
