@@ -38,8 +38,8 @@ https://github.com/user-attachments/assets/98d00f23-8c00-4115-81e0-3ce0fab50512
 
 <img width="913" height="630" alt="Versión en Texto Plano (fallback) 2" src="https://github.com/user-attachments/assets/46bd1842-0ab4-4ae0-af0c-eac539c7db6d" />
 
-------------------------------------------------------------------------
-DIA 1
+------------------------------------------------------DIA 1--------------------------------------------
+
 CREACION DE FRONTED 
 
 https://github.com/user-attachments/assets/ec61123e-206c-4880-9922-d121d4f7dfc0
@@ -54,7 +54,7 @@ TEST SERVER BACKEND
 https://github.com/user-attachments/assets/d2e4a2ef-03c5-4af2-b310-60f1a3f56a01
 
 
-DIA 2 ------------------------------------------------------
+-----------------------------------------------DIA 2 ------------------------------------------------------
 
 CREACION DE DB  + script de inicialización VERSION 1
 
@@ -69,8 +69,8 @@ https://github.com/user-attachments/assets/46666e2b-39ac-42e0-995b-a0c89c4c2b8c
 https://github.com/user-attachments/assets/ffb5838d-e465-4af7-af65-59db5cde9016
 
 
---------------------------------------------------------------------------------------------------------------------
-DIA 3
+---------------------------------------------------DIA 3--------------------------------------------------------
+
 
 
 IMPORTANDO BOOSTRAP CREANDO APP Y AGREGANDO DISEÑO
@@ -118,8 +118,9 @@ https://github.com/user-attachments/assets/ebd86d31-52a0-4b6e-824d-fd98be9df8c6
   
 https://github.com/user-attachments/assets/0276c22a-1da0-4a30-8218-dd5a3d0d2901
       
----------------------
-DIA 4
+----------------------------------------DIA 4----------------------------------------------------
+
+
 CREACION DE MODELO DE DETALLE DEL PRODUCTO
 
 https://github.com/user-attachments/assets/8f5f3739-b9bc-498e-a669-86f2a6100b0d
