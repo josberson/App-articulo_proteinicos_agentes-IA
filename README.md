@@ -3,6 +3,7 @@ App articulo_proteinicos_agentes IA
 
 En un app tienda Digital de articulos alimentarios y bebidas proteinicas la personas pueden iniciar sesion y pueden ver una galeria de articulos selecionar  articulo  el alimento + bebida y  agregarla al chat de IA para que le recomienda el consumo de calorias y proteina dependiendo el peso de la persona y la caloria o proteina q contiene dicho articulo que esta consultado al modelo IA por ejemplo para un control de fitnes los articulos agregados pueden ser guardados en un colección de usuario que contendra nombre y descripcion el chat de dara la opcion que si lo quere agregar a la coleccion la idea es que el chat pueda ser de guia para la nutricion. Usaré lenguajes de programación como Golang + Gin + FastAPI + React.js; usaremos SQLite3 para guardar los datos locales y Ollama como modelo de IA. Por último, mejoras: crear un carro de compras en la colección pero es una mejora para finalizar el app 
 
+
 https://github.com/user-attachments/assets/98d00f23-8c00-4115-81e0-3ce0fab50512
 
 
@@ -26,7 +27,7 @@ https://github.com/user-attachments/assets/98d00f23-8c00-4115-81e0-3ce0fab50512
 
 5. Modelo de Datos Sugerido (SQLite3)
 
-<img width="2002" height="2242" alt="mermaid-diagram" src="https://github.com/user-attachments/assets/3f08fee5-9ac0-4f65-8f8a-d28ac8bf72fe" />
+<img width="2644" height="3832" alt="mermaid-diagram" src="https://github.com/user-attachments/assets/6bcb6099-70d8-4ab4-9edc-e826fabddd78" />
 
 
 6. Versión en Texto Plano (fallback)
@@ -37,11 +38,12 @@ https://github.com/user-attachments/assets/98d00f23-8c00-4115-81e0-3ce0fab50512
 
 <img width="913" height="630" alt="Versión en Texto Plano (fallback) 2" src="https://github.com/user-attachments/assets/46bd1842-0ab4-4ae0-af0c-eac539c7db6d" />
 
-------------------------------------------------------------------------
-DIA 1
+------------------------------------------------------DIA 1--------------------------------------------
+
 CREACION DE FRONTED 
 
 https://github.com/user-attachments/assets/ec61123e-206c-4880-9922-d121d4f7dfc0
+
 
 SERVER BACKEND PRELIMINAR
 
@@ -51,20 +53,24 @@ TEST SERVER BACKEND
 
 https://github.com/user-attachments/assets/d2e4a2ef-03c5-4af2-b310-60f1a3f56a01
 
-DIA 2 ------------------------------------------------------
+
+-----------------------------------------------DIA 2 ------------------------------------------------------
 
 CREACION DE DB  + script de inicialización VERSION 1
 
 https://github.com/user-attachments/assets/8a058381-83f0-4858-bdca-b9dee9dc913a
 
+
 CONEXION Y TEST BD +SERVER 
 
 https://github.com/user-attachments/assets/46666e2b-39ac-42e0-995b-a0c89c4c2b8c
 
+
 https://github.com/user-attachments/assets/ffb5838d-e465-4af7-af65-59db5cde9016
 
---------------------------------------------------------------------------------------------------------------------
-DIA 3
+
+---------------------------------------------------DIA 3--------------------------------------------------------
+
 
 
 IMPORTANDO BOOSTRAP CREANDO APP Y AGREGANDO DISEÑO
@@ -111,6 +117,29 @@ https://github.com/user-attachments/assets/ebd86d31-52a0-4b6e-824d-fd98be9df8c6
 -- ============================================================
   
 https://github.com/user-attachments/assets/0276c22a-1da0-4a30-8218-dd5a3d0d2901
+      
+----------------------------------------DIA 4----------------------------------------------------
+
+
+CREACION DE MODELO DE DETALLE DEL PRODUCTO
+
+https://github.com/user-attachments/assets/8f5f3739-b9bc-498e-a669-86f2a6100b0d
+
+MODIFICACION DE LOS DATOS DE PRUEBA Y AGREGANDO MODEL A HOME PAGINA PRINCIPAL 
+
+https://github.com/user-attachments/assets/69a4b8c2-48bc-4110-bd37-2c629cd33010
+
+AGREGANDO CAMPOS DE ARTICULOS UPDATE 4 
+
+https://github.com/user-attachments/assets/b842ac78-63c2-4f38-bb55-a1d29c17cfc5
+
+
+
+
+
+
+
+
 
 
 
