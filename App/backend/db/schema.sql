@@ -1,5 +1,5 @@
 
--- ===========================VERSION 1 =================================
+-- ===========================UPDATE 1 =================================
 --  NUTRIAPP — SCRIPT COMPLETO DE INICIALIZACIÓN
 --  PostgreSQL 16+
 --  Ejecuta todo de una vez. Idempotente: puede correrse varias veces.
@@ -149,9 +149,9 @@ UNION ALL
 SELECT 'users', COUNT(*) FROM users;
 
  
-/*Este script es para ejecutar después del script de inicialización VERSION 1. 
+/*Este script es para ejecutar después del script de inicialización UPDATE 1. 
 Utilizo ALTER TABLE para agregar los campos que faltan.*/
-    -- =======================VERSION 2 UPDATE =====================================
+    -- ======================= 2 UPDATE =====================================
     -- NUTRIAPP - MIGRACION DE MEJORAS
     -- PostgreSQL 16+
     -- Compatible con tablas ya creadas
@@ -239,7 +239,7 @@ ON chat_sessions(user_id, updated_at DESC);
 
 /*Este script es para ejecutar después del script de UPDATE 2 . 
 Utilizo ALTER TABLE para agregar los campos que faltan.*/
--- ============================================================
+-- =============================UPDATE 3 ===============================
 /* 7. AI_RECOMMENDATIONS: historial nutricional de IA La idea es guardar información como:
 - Usuario que realizó la consulta.
 - Sesión de chat asociada.
@@ -274,4 +274,101 @@ CREATE TABLE IF NOT EXISTS ai_recommendations (
 
 CREATE INDEX IF NOT EXISTS idx_ai_recommendations_user
 ON ai_recommendations(user_id, created_at DESC);
+
+
+
+
+/*Este script es para ejecutar después del script de UPDATE 3 . 
+Utilizo ALTER TABLE para agregar los campos que faltan.*/
+-- =======================UPDATE 4=====================================
+-- AMPLIACION DE INFORMACION NUTRICIONAL
+-- PostgreSQL 16+
+-- ============================================================
+
+-- 1. INFORMACION NUTRICIONAL ADICIONAL
+
+ALTER TABLE articles
+ADD COLUMN IF NOT EXISTS fibra_g NUMERIC(7,2);
+
+ALTER TABLE articles
+ADD COLUMN IF NOT EXISTS azucares_g NUMERIC(7,2);
+
+ALTER TABLE articles
+ADD COLUMN IF NOT EXISTS sodio_mg NUMERIC(9,2);
+
+-- 2. INFORMACION DE PORCIONES
+
+ALTER TABLE articles
+ADD COLUMN IF NOT EXISTS cantidad_porcion NUMERIC(7,2);
+
+ALTER TABLE articles
+ADD COLUMN IF NOT EXISTS unidad_medida TEXT;
+
+-- 3. INFORMACION COMERCIAL
+
+ALTER TABLE articles
+ADD COLUMN IF NOT EXISTS marca TEXT;
+
+ALTER TABLE articles
+ADD COLUMN IF NOT EXISTS ingredientes TEXT;
+
+ALTER TABLE articles
+ADD COLUMN IF NOT EXISTS alergenos TEXT;
+
+-- 4. RESTRICCIONES NUTRICIONALES
+-- ============================================================
+-- NUTRIAPP - VALIDACIONES NUTRICIONALES
+-- Ejecutar después de UPDATE 4
+-- Compatible con ejecuciones repetidas
+-- ============================================================
+
+DO $$
+BEGIN
+
+    IF NOT EXISTS (
+        SELECT 1 FROM pg_constraint
+        WHERE conname = 'chk_articles_fibra'
+          AND conrelid = 'articles'::regclass
+    ) THEN
+        ALTER TABLE articles
+        ADD CONSTRAINT chk_articles_fibra
+        CHECK (fibra_g IS NULL OR fibra_g >= 0);
+    END IF;
+
+    IF NOT EXISTS (
+        SELECT 1 FROM pg_constraint
+        WHERE conname = 'chk_articles_azucares'
+          AND conrelid = 'articles'::regclass
+    ) THEN
+        ALTER TABLE articles
+        ADD CONSTRAINT chk_articles_azucares
+        CHECK (azucares_g IS NULL OR azucares_g >= 0);
+    END IF;
+
+    IF NOT EXISTS (
+        SELECT 1 FROM pg_constraint
+        WHERE conname = 'chk_articles_sodio'
+          AND conrelid = 'articles'::regclass
+    ) THEN
+        ALTER TABLE articles
+        ADD CONSTRAINT chk_articles_sodio
+        CHECK (sodio_mg IS NULL OR sodio_mg >= 0);
+    END IF;
+
+    IF NOT EXISTS (
+        SELECT 1 FROM pg_constraint
+        WHERE conname = 'chk_articles_porcion'
+          AND conrelid = 'articles'::regclass
+    ) THEN
+        ALTER TABLE articles
+        ADD CONSTRAINT chk_articles_porcion
+        CHECK (cantidad_porcion IS NULL OR cantidad_porcion > 0);
+    END IF;
+
+END $$;
+
+
+-- ============================================================
+-- FIN UPDATE 4
+-- ============================================================
 
