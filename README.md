@@ -1,7 +1,9 @@
 
+https://github.com/user-attachments/assets/62e09d93-fff4-4641-b143-3eebed986cef
+
 App articulo_proteinicos_agentes IA
 
-En un app tienda Digital de articulos alimentarios y bebidas proteinicas la personas pueden iniciar sesion y pueden ver una galeria de articulos selecionar  articulo  el alimento + bebida y  agregarla al chat de IA para que le recomienda el consumo de calorias y proteina dependiendo el peso de la persona y la caloria o proteina q contiene dicho articulo que esta consultado al modelo IA por ejemplo para un control de fitnes los articulos agregados pueden ser guardados en un colección de usuario que contendra nombre y descripcion el chat de dara la opcion que si lo quere agregar a la coleccion la idea es que el chat pueda ser de guia para la nutricion. Usaré lenguajes de programación como Golang + Gin + FastAPI + React.js; usaremos SQLite3 para guardar los datos locales y Ollama como modelo de IA. Por último, mejoras: crear un carro de compras en la colección pero es una mejora para finalizar el app 
+En un app tienda Digital de articulos alimentarios y bebidas proteinicas la personas pueden iniciar sesion y pueden ver una galeria de articulos selecionar  articulo  el alimento + bebida y  agregarla al chat de IA para que le recomienda el consumo de calorias y proteina dependiendo el peso de la persona y la caloria o proteina q contiene dicho articulo que esta consultado al modelo IA por ejemplo para un control de fitnes los articulos agregados pueden ser guardados en un colección de usuario que contendra nombre y descripcion el chat de dara la opcion que si lo quere agregar a la coleccion la idea es que el chat pueda ser de guia para la nutricion. Usaré lenguajes de programación como Golang + Gin + FastAPI + React.js; usaremos PostgreSQL para guardar los datos locales y Ollama como modelo de IA. Por último, mejoras: crear un carro de compras en la colección pero es una mejora para finalizar el app 
 
 
 https://github.com/user-attachments/assets/98d00f23-8c00-4115-81e0-3ce0fab50512
@@ -133,7 +135,23 @@ AGREGANDO CAMPOS DE ARTICULOS UPDATE 4
 
 https://github.com/user-attachments/assets/b842ac78-63c2-4f38-bb55-a1d29c17cfc5
 
+----------------------------DIA 5 -------------------------------------------------------------------
 
+
+
+ ## 1.Arquitectura  2. Crear el entorno virtua
+
+ 
+https://github.com/user-attachments/assets/9277a65a-305c-4d13-870f-ef0017b64680
+
+## 3.Instalar FastAPI y sus dependencias
+
+https://github.com/user-attachments/assets/43c79ca0-ed5f-41f6-8106-f490f7880c53
+
+## 4. Archivo de API
+
+
+https://github.com/user-attachments/assets/bf1ca152-947f-417c-a702-f5379bf81a04
 
 
 
