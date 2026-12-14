@@ -1,5 +1,5 @@
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import Container from "react-bootstrap/Container";
 import Button from "react-bootstrap/Button";
@@ -8,84 +8,35 @@ import Alert from "react-bootstrap/Alert";
 import ProductGallery from "../components/products/ProductGallery";
 import ProductDetailModal from"../components/products/ProductDetailModal";
 
-// Datos de prueba
-
-const products = [
-  {
-    id: 1,
-    name: "Avena",
-    type: "Alimento",
-    description:
-      "Avena ideal para complementar desayunos y preparaciones fitness.",
-
-    kcal: 320,
-    protein: 28,
-    carbs: 54,
-    fat: 6,
-
-    price: 3.50,
-
-    image:
-      "https://images.unsplash.com/photo-1517673132405-a56a62b18caf"
-  },
-
-  {
-    id: 2,
-    name: "Yogurt griego",
-    type: "Alimento",
-    description:
-      "Yogurt griego para complementar tu alimentación diaria.",
-
-    kcal: 120,
-    protein: 20,
-    carbs: 8,
-    fat: 3,
-
-    price: 2.50,
-
-    image:
-      "https://images.unsplash.com/photo-1488477181946-6428a0291777"
-  },
-
-  {
-    id: 3,
-    name: "Bebida proteica",
-    type: "Bebida",
-    description:
-      "Bebida proteica para complementar tus objetivos de entrenamiento.",
-
-    kcal: 200,
-    protein: 30,
-    carbs: 12,
-    fat: 4,
-
-    price: 4.00,
-
-    image:
-      "https://images.unsplash.com/photo-1579722821273-0f6c7d44362f"
-  },
-
-  {
-    id: 4,
-    name: "Pollo",
-    type: "Alimento",
-    description:
-      "Fuente de proteína para diferentes preparaciones alimentarias.",
-
-    kcal: 165,
-    protein: 31,
-    carbs: 0,
-    fat: 3.6,
-
-    price: 5.00,
-
-    image:
-      "https://images.unsplash.com/photo-1604503468506-a8da13d82791"
-  }
-];
-
-
 function Home() {
+  const [products, setProducts] = useState([]);
+  const [loadingProducts, setLoadingProducts] = useState(true);
+  const [productsError, setProductsError] = useState("");
+
+  useEffect(() => {
+    async function loadProducts() {
+      try {
+        setLoadingProducts(true);
+        setProductsError("");
+
+        const response = await fetch("/api/articles");
+
+        if (!response.ok) {
+          throw new Error("No se pudo cargar la lista de artículos.");
+        }
+
+        const articles = await response.json();
+        setProducts(articles);
+      } catch (error) {
+        setProductsError(error.message);
+      } finally {
+        setLoadingProducts(false);
+      }
+    }
+
+    loadProducts();
+  }, []);
+
   // Productos seleccionados para consultar con IA
   const [selectedProducts, setSelectedProducts] =
     useState([]);
@@ -153,11 +104,25 @@ function Home() {
       </div>
 
       {/* Galería de productos */}
-      <ProductGallery
-        products={products}
-        onViewDetail={handleViewDetail}
-        onAddToChat={handleAddToChat}
-      />
+      {loadingProducts ? (
+        <Alert variant="secondary">
+          Cargando artículos desde PostgreSQL...
+        </Alert>
+      ) : productsError ? (
+        <Alert variant="danger">
+          {productsError}
+        </Alert>
+      ) : products.length === 0 ? (
+        <Alert variant="warning">
+          No hay artículos activos disponibles.
+        </Alert>
+      ) : (
+        <ProductGallery
+          products={products}
+          onViewDetail={handleViewDetail}
+          onAddToChat={handleAddToChat}
+        />
+      )}
 
       {/* Modal de detalles */}
       <ProductDetailModal

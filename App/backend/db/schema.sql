@@ -320,6 +320,7 @@ ADD COLUMN IF NOT EXISTS alergenos TEXT;
 -- NUTRIAPP - VALIDACIONES NUTRICIONALES
 -- Ejecutar después de UPDATE 4
 -- Compatible con ejecuciones repetidas
+--Con esto PostgreSQL comprueba si la restricción ya existe en la tabla articles antes de crearla.
 -- ============================================================
 
 DO $$
@@ -367,8 +368,40 @@ BEGIN
 
 END $$;
 
-
 -- ============================================================
 -- FIN UPDATE 4
 -- ============================================================
 
+-- 4. RESTRICCIONES NUTRICIONALES
+-- =============================UPDATE 5===============================
+-- NUTRIAPP - VALIDACIONES NUTRICIONALES
+-- Ejecutar después de UPDATE 4
+-- Compatible con ejecuciones repetidas
+--Podría agregar una restricción que obligue a que ambos campos estén informados juntos:
+--Recomendación
+--Esta restricción es útil para asegurar que el frontend pueda interpretar la porción correctamente.
+--Eso sí: no obliga a que todos los artículos tengan una porción definida.
+-- Si ambos campos están en NULL, la fila sigue siendo válida.
+-- ============================================================
+
+DO $$
+BEGIN
+    IF NOT EXISTS (
+        SELECT 1
+        FROM pg_constraint
+        WHERE conname = 'chk_articles_porcion_unidad'
+          AND conrelid = 'articles'::regclass
+    ) THEN
+        ALTER TABLE articles
+        ADD CONSTRAINT chk_articles_porcion_unidad
+        CHECK (
+            (cantidad_porcion IS NULL AND unidad_medida IS NULL)
+            OR
+            (cantidad_porcion IS NOT NULL AND unidad_medida IS NOT NULL)
+        );
+    END IF;
+END $$;
+
+-- ============================================================
+-- FIN UPDATE 5
+-- ============================================================

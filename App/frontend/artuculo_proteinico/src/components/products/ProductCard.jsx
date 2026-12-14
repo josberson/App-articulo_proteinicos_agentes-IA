@@ -10,15 +10,24 @@ function ProductCard({
   onViewDetail,
   onAddToChat
 }) {
+  const fallbackImage =
+    "https://placehold.co/600x400/e9f5ec/198754?text=NutriApp";
+
+  const numericPrice = Number(product.price) || 0;
+
   return (
     <Card className="product-card h-100">
 
       {/* Imagen del artículo */}
       <Card.Img
         variant="top"
-        src={product.image}
+        src={product.image || fallbackImage}
         alt={product.name}
         className="product-image"
+        onError={(event) => {
+          event.currentTarget.onerror = null;
+          event.currentTarget.src = fallbackImage;
+        }}
       />
 
       {/* Contenido de la tarjeta */}
@@ -51,7 +60,7 @@ function ProductCard({
 
         {/* Precio */}
         <h5 className="product-price">
-          ${product.price.toFixed(2)}
+          ${numericPrice.toFixed(2)}
         </h5>
 
         {/* Botones */}

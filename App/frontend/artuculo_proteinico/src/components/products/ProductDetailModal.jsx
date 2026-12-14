@@ -17,6 +17,10 @@ function ProductDetailModal({
     return null;
   }
 
+  const fallbackImage =
+    "https://placehold.co/600x400/e9f5ec/198754?text=NutriApp";
+  const numericPrice = Number(product.price) || 0;
+
   return (
     <Modal
       show={show}
@@ -43,9 +47,13 @@ function ProductDetailModal({
           <Col md={5}>
 
             <img
-              src={product.image}
+              src={product.image || fallbackImage}
               alt={product.name}
               className="img-fluid rounded w-100"
+              onError={(event) => {
+                event.currentTarget.onerror = null;
+                event.currentTarget.src = fallbackImage;
+              }}
               style={{
                 height: "260px",
                 objectFit: "cover"
@@ -96,7 +104,7 @@ function ProductDetailModal({
             </div>
 
             <h4 className="text-success mt-3">
-              ${product.price.toFixed(2)}
+              ${numericPrice.toFixed(2)}
             </h4>
 
           </Col>
