@@ -224,6 +224,8 @@ https://github.com/user-attachments/assets/24c5effb-d07e-4762-96fc-d255c9b84034
 
 ## Paginación 8 productos por página
 
+ProductGallery.jsx. Muestra 8 productos por página y usa botones nativos con clases de Bootstrap.
+
 parte 1 paginación 
 
 https://github.com/user-attachments/assets/22437173-a1ff-4057-940a-26bdf6b7964e
