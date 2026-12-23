@@ -11,7 +11,7 @@ from pydantic import BaseModel
 
 
 BACKEND_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-load_dotenv(os.path.join(BACKEND_DIR, ".env", ".env"))
+load_dotenv(os.path.join(BACKEND_DIR, ".env", "url_bd"))
 
 
 class Article(BaseModel):

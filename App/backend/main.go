@@ -11,8 +11,8 @@ import (
 )
 
 func main() {
-	// 1) Cargar .env/.env desde la carpeta backend.
-	if err := godotenv.Load(".env/.env"); err != nil {
+	// 1) Cargar la configuración local de la base de datos.
+	if err := godotenv.Load(".env/url_bd"); err != nil {
 		log.Printf("aviso: no se cargó .env (%v). Usando variables del sistema.", err)
 	}
 
